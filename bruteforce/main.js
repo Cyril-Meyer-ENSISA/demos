@@ -54,9 +54,9 @@ startBtn.onclick = async () => {
 
     if (msg.type === "progress") {
       countEl.textContent = msg.count;
-      if (msg.count % 100 === 0) {
-        log(`Trying: ${msg.attempt}`);
-      }
+      log(
+        `Trying: ${msg.attempt} → ${msg.attemptHash.slice(0, 16)}…`
+      );
     }
 
     if (msg.type === "success") {

@@ -3,6 +3,11 @@ self.onmessage = async (e) => {
   if (type !== "start") return;
 
   let count = 0;
+  let nextLog = randomLogStep();
+
+  function randomLogStep() {
+    return 100 + Math.floor(Math.random() * 1000); // entre 100 et 1100
+  }
 
   async function sha256(str) {
     const buffer = new TextEncoder().encode(str);
@@ -35,12 +40,14 @@ self.onmessage = async (e) => {
       return;
     }
 
-    if (count % 50 === 0) {
+    if (count >= nextLog) {
       postMessage({
         type: "progress",
         attempt,
+        attemptHash,
         count
       });
+      nextLog += randomLogStep();
     }
   }
 };
