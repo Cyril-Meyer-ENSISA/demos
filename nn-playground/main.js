@@ -4,6 +4,7 @@ const width = canvas.width;
 const height = canvas.height;
 
 let data = [];
+let isTraining = false;
 
 // --- Génération des données ---
 function generateLinearData(n = 100) {
@@ -74,6 +75,9 @@ function trainLinearModel(epochs = 1000, lr = 0.1) {
 }
 
 function trainLinearStep(epochs = 1000, lr = 0.05) {
+  if (isTraining) return;
+  isTraining = true;
+
   let w = [Math.random() * 2 - 1, Math.random() * 2 - 1];
   let b = 0;
   let step = 0;
@@ -81,6 +85,7 @@ function trainLinearStep(epochs = 1000, lr = 0.05) {
   const interval = setInterval(() => {
     if (step >= epochs) {
       clearInterval(interval);
+      isTraining = false;
       document.getElementById("status").textContent = "Modèle linéaire entraîné !";
       return;
     }
@@ -153,6 +158,9 @@ function trainNNModel(epochs = 2000, lr = 0.1) {
 }
 
 function trainNNStep(epochs = 2000, lr = 0.1) {
+  if (isTraining) return;
+  isTraining = true;
+
   let W1 = Array.from({length: 2}, () => Array.from({length: 4}, () => Math.random()*2-1));
   let b1 = Array(4).fill(0);
   let W2 = Array.from({length: 4}, () => Math.random()*2-1);
@@ -165,6 +173,7 @@ function trainNNStep(epochs = 2000, lr = 0.1) {
   const interval = setInterval(() => {
     if (step >= epochs) {
       clearInterval(interval);
+      isTraining = false;
       document.getElementById("status").textContent = "Réseau de neurones entraîné !";
       return;
     }
