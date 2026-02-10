@@ -3,3 +3,6 @@ Démonstrations IR
 
 # Cybersécurité
 ## [Bruteforce](bruteforce)
+
+# Vision par ordinateur
+## [Face Detection](facedetect)
