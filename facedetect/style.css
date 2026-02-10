@@ -1,0 +1,39 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #0f1220;
+  color: #eaeaf0;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+h1 {
+  margin-bottom: 0.3rem;
+}
+
+.subtitle {
+  opacity: 0.8;
+  margin-bottom: 1rem;
+}
+
+.camera-container {
+  position: relative;
+  width: 640px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+video, canvas {
+  width: 100%;
+  border-radius: 12px;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#status {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
