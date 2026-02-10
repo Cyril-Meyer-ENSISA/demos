@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Démo Cybersécurité - Bruteforce 101</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>🔐 Bruteforce de mot de passe faible</h1>
+
+  <div class="panel">
+    <label>
+      Mot de passe (chiffres uniquement, longueur max 6) :
+      <input id="password" type="password" maxlength="6" pattern="[0-9]*" />
+    </label>
+
+    <button id="start">👊 Attaquer</button>
+  </div>
+
+  <p>
+  Hash (SHA-256) : <code id="hashPreview">👀</code>
+  </p>
+
+  <div class="stats">
+    <p>Tentatives : <span id="count">0</span></p>
+    <p>Temps : <span id="time">0.00</span> s</p>
+    <p>Espace de recherche : <span id="space">0</span></p>
+  </div>
+
+  <pre id="terminal"></pre>
+
+  <script src="main.js"></script>
+</body>
+</html>
