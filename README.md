@@ -4,6 +4,9 @@ Démonstrations IR
 # Cybersécurité
 ## [Bruteforce](bruteforce)
 
+# Machine Learning
+## [Mini Neural Network Playground](nn-playground)
+
 # Vision par ordinateur
 ## [Face Detection](facedetect)
 
