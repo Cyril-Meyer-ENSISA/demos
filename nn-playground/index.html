@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mini NN Playground</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Mini Neural Network Playground</h1>
+  <p class="subtitle">Classifier simple / XOR - tout tourne dans le navigateur</p>
+
+  <div class="controls">
+    <button id="genLinear">Générer données linéaires</button>
+    <button id="genXOR">Générer données XOR</button>
+    <button id="trainLinear">Train modèle linéaire</button>
+    <button id="trainNN">Train réseau de neurones</button>
+  </div>
+
+  <canvas id="canvas" width="400" height="400"></canvas>
+  <p id="status">Choisissez un mode et cliquez sur Train</p>
+
+  <script src="main.js"></script>
+</body>
+</html>
