@@ -6,3 +6,6 @@ Démonstrations IR
 
 # Vision par ordinateur
 ## [Face Detection](facedetect)
+
+# Externe
+## [Neural Network Playground](https://playground.tensorflow.org)
