@@ -21,24 +21,31 @@ faceDetection.setOptions({
 faceDetection.onResults((results) => {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  if (results.detections.length > 0) {
-    statusEl.textContent = "👋 Futur ingénieur détecté";
+  const count = results.detections.length;
 
-    results.detections.forEach(detection => {
-      const box = detection.boundingBox;
-
-      ctx.strokeStyle = "#00ff90";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(
-        box.xCenter * canvas.width - (box.width * canvas.width) / 2,
-        box.yCenter * canvas.height - (box.height * canvas.height) / 2,
-        box.width * canvas.width,
-        box.height * canvas.height
-      );
-    });
-  } else {
+  if (count === 0) {
     statusEl.textContent = "Aucun visage détecté";
+    return;
   }
+
+  if (count === 1) {
+    statusEl.textContent = "👋 Futur ingénieur détecté";
+  } else {
+    statusEl.textContent = `👥 Plusieurs futurs ingénieurs détectés`;
+  }
+
+  results.detections.forEach(detection => {
+    const box = detection.boundingBox;
+
+    ctx.strokeStyle = "#00ff90";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(
+      box.xCenter * canvas.width - (box.width * canvas.width) / 2,
+      box.yCenter * canvas.height - (box.height * canvas.height) / 2,
+      box.width * canvas.width,
+      box.height * canvas.height
+    );
+  });
 });
 
 const camera = new Camera(video, {
