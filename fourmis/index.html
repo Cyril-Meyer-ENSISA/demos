@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colonies de fourmis évolutives</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="c" width="800" height="500"></canvas>
+  <div id="controls">
+    <label>Mutation (%) <input id="mut" type="range" min="0" max="50" value="15"> <span></span></label>
+    <label>Vitesse <input id="speed" type="range" min="1" max="10" value="1"> <span></span></label>
+    <button id="restart">Recommencer</button>
+    <button id="skip">+5 générations</button>
+  </div>
+  <p>Clic : ajouter de la nourriture. Clic droit : en retirer.</p>
+  <script src="main.js"></script>
+</body>
+</html>
+

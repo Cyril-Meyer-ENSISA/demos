@@ -1,0 +1,4 @@
+body { margin: 0; font-family: sans-serif; text-align: center; }
+canvas { width: 100%; max-width: 800px; background: #111; border: 1px solid #333; touch-action: none; }
+#controls { display: flex; flex-wrap: wrap; gap: 1em; padding: 1em; justify-content: center; align-items: center; }
+
