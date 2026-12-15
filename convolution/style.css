@@ -1,0 +1,6 @@
+body { margin: 0; font-family: sans-serif; text-align: center; }
+canvas { width: 100%; max-width: 640px; background: #111; border: 1px solid #333; }
+#controls { display: flex; flex-wrap: wrap; gap: 1em; padding: 1em; justify-content: center; align-items: center; }
+#kernel { margin: 0 auto; border-collapse: collapse; }
+#kernel td { border: 1px solid #999; width: 3em; height: 2em; }
+

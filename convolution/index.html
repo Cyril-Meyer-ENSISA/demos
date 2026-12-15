@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filtres de convolution en direct</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="c" width="640" height="480"></canvas>
+  <div id="controls">
+    <label>Filtre <select id="filter"></select></label>
+    <label>Source
+      <select id="source">
+        <option value="webcam">Webcam</option>
+        <option value="image">Image</option>
+      </select>
+    </label>
+    <label>Mon image <input id="file" type="file" accept="image/*"></label>
+    <label><input id="gray" type="checkbox" checked> Niveaux de gris</label>
+  </div>
+  <table id="kernel"></table>
+  <p id="msg"></p>
+  <script src="main.js"></script>
+</body>
+</html>
+
