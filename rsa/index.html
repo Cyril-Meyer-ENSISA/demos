@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RSA</title><link rel="stylesheet" href="style.css"></head><body><main>
+<h1>RSA jouet</h1>
+<div class="line"><label>Premier p<input id="p" type="number" value="61"></label><label>Premier q<input id="q" type="number" value="53"></label><label>Exposant e<input id="e" type="number" value="17"></label><button id="random">Aleatoire</button></div>
+<p id="keyError" role="status"></p><p>n = <b id="nOut">-</b> | phi = <b id="phiOut">-</b> | cle publique (e, n) = <b id="pubOut">-</b> | cle privee (d, n) = <b id="privOut">-</b></p>
+<label>Message<textarea id="message">Bonjour RSA</textarea></label><button id="encrypt">Chiffrer</button><p>Code chiffre <code id="cipher">-</code></p><p>Message dechiffre avec la cle correcte <code id="plain">-</code></p><p id="charWarning" role="status"></p>
+<div class="line"><label>Exposant d a essayer<input id="wrongD" type="number" placeholder="Valeur vide = cle correcte"></label><button id="wrong">Dechiffrer avec d</button><button id="crack">Factoriser n</button></div><p>Resultat avec cet exposant <code id="wrongOut">-</code></p><p>Facteurs, temps, phi et d retrouve <code id="crackOut">-</code></p>
+</main><script src="main.js"></script></body></html>
