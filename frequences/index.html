@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frequences</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Chiffrement et frequences</h1>
+  <label for="textSource">Source du texte</label>
+  <select id="textSource">
+    <option value="fr">Francais (fichier)</option>
+    <option value="en">English (fichier)</option>
+    <option value="free">Texte libre</option>
+  </select>
+  <label for="source">Texte a analyser</label>
+  <textarea id="source" aria-label="Texte a analyser"></textarea>
+  <p id="loadStatus" role="status" hidden></p>
+  <div class="line">
+    <label>Mode<select id="cipherType"><option value="cesar">Cesar</option><option value="substitution">Substitution a cle unique</option></select></label>
+    <label>Langue<select id="language"><option value="fr">Francais</option><option value="en">English</option></select></label>
+    <label id="shiftBox">Decalage<input id="shift" type="number" min="0" max="25" value="3"></label>
+    <div id="keyBox" hidden>Cle utilisee : <code id="key">-</code></div>
+    <button id="newKey" hidden>Nouvelle clef</button>
+    <button id="sample">Exemple</button>
+  </div>
+  <p id="shortHint" hidden>Texte court : la frequence simple est limitee.</p>
+  <label for="ciphertext">Texte chiffre</label>
+  <textarea id="ciphertext" class="output" readonly aria-label="Texte chiffre"></textarea>
+  <canvas id="chart" aria-label="Frequences du texte chiffre et reference"></canvas>
+  <section id="caesarResults">
+    <h2>Meilleurs decalages possibles</h2>
+    <table><thead><tr><th>Rang</th><th>Decalage</th><th>Score chi-carre</th><th>Apercu dechiffre</th></tr></thead><tbody id="candidates"></tbody></table>
+    <label for="bestRecovered">Meilleur dechiffrement estime</label>
+    <textarea id="bestRecovered" class="output" readonly aria-label="Meilleur dechiffrement estime"></textarea>
+  </section>
+  <section id="subResults" hidden>
+    <h2>Estimation par frequences</h2>
+    <p>Lettre chiffre vers lettre estimee. Modifiez une valeur; les lettres deja associees sont echangees.</p>
+    <div id="mapping" class="mapping"></div>
+    <label for="subRecovered">Texte estime</label>
+    <textarea id="subRecovered" class="output" readonly aria-label="Texte estime"></textarea>
+  </section>
+</main>
+<script src="main.js"></script>
+</body>
+</html>
