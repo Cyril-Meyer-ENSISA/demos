@@ -3,6 +3,10 @@ Démonstrations IR
 
 # Cybersécurité
 ### [Bruteforce](bruteforce)
+### [Chiffrement & Analyse fréquentiel](frequences)
+### [Chiffrement & N-grammes](frequences-ngrammes)
+### [RSA](rsa)
+### [Empreinte](fingerprint)
 
 # IA
 ## Machine Learning
