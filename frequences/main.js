@@ -4,9 +4,6 @@ const FREQUENCIES = {
   fr: [.07636,.00901,.03260,.03669,.14715,.01066,.01066,.00737,.07529,.00613,.00049,.05456,.02968,.07095,.05796,.02521,.01362,.06693,.07948,.07244,.00631,.01838,.00049,.00427,.00128,.00326],
   en: [0.082,0.015,0.028,0.043,0.127,0.022,0.020,0.061,0.070,0.0015,0.008,0.040,0.024,0.067,0.075,0.019,0.0010,0.060,0.063,0.091,0.028,0.010,0.024,0.0015,0.020,0.0007]
 };
-const SAMPLE = `Dans les villages de France, la vie suit souvent le rythme des saisons. Au printemps, les chemins bordes de haies se couvrent de fleurs et les habitants reprennent leurs travaux dehors. Le marche du samedi rassemble les familles autour des etals. On y choisit des pommes, du pain encore chaud, des fromages, des legumes et quelques bouquets. Les commercants prennent le temps de parler avec leurs clients et de raconter les nouvelles du canton.`;
-const FALLBACK_FR = 'Les lettres les plus frequentes du francais aident a retrouver un message chiffre. Un long texte offre de meilleurs indices qu une phrase tres courte. Comparez les lettres, essayez chaque decalage, puis lisez le resultat pour verifier son sens.';
-const FALLBACK_EN = 'Common letters in English help reveal a coded message. A longer passage gives better clues than a very short sentence. Compare the letters, try each shift, and read the result to check its meaning.';
 let currentMap = guessedMapping(''), currentKey = randomKey(), loadToken = 0;
 function normalize(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(); }
 function counts(text) { const arr = Array(26).fill(0); for (const c of normalize(text)) if (c >= 'A' && c <= 'Z') arr[c.charCodeAt(0) - 65]++; return { arr, total: arr.reduce((a, b) => a + b, 0) }; }
@@ -35,9 +32,9 @@ function loadTextSource(language) {
     analyze();
   }).catch(() => {
     if (token !== loadToken || $('textSource').value !== language) return;
-    $('source').value = language === 'en' ? FALLBACK_EN : FALLBACK_FR;
+    $('source').value = '';
     $('language').value = language;
-    $('loadStatus').textContent = filename + ' non charge; texte integre utilise. Pour charger les fichiers, servez ce dossier avec python3 -m http.server.';
+    $('loadStatus').textContent = filename + ' non charge.';
     $('loadStatus').hidden = false;
     analyze();
   });
@@ -53,9 +50,8 @@ if (typeof document !== 'undefined') {
   $('language').addEventListener('change', analyze);
   $('shift').addEventListener('input', analyze);
   $('newKey').addEventListener('click', () => { currentKey = randomKey(); analyze(); });
-  $('sample').addEventListener('click', () => { loadToken++; $('textSource').value = 'free'; $('source').value = SAMPLE; analyze(); });
   window.addEventListener('resize', () => draw($('ciphertext').value));
   analyze();
   loadTextSource('fr');
 }
-if (typeof module !== 'undefined') module.exports = { ALPHA, SAMPLE, FALLBACK_FR, FALLBACK_EN, FREQUENCIES, normalize, counts, transform, encrypt, chiSquared, crackCaesar, guessedMapping };
+if (typeof module !== 'undefined') module.exports = { ALPHA, FREQUENCIES, normalize, counts, transform, encrypt, chiSquared, crackCaesar, guessedMapping };
