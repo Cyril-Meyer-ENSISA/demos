@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recherche par n-grammes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Chiffrement et n-grammes</h1>
+  <div class="line">
+    <label for="language">Langue de référence
+      <select id="language"><option value="fr">Français</option><option value="en">English</option></select>
+    </label>
+    <label for="textSource">Source du texte
+      <select id="textSource"><option value="fr">Français (fichier)</option><option value="en">English (fichier)</option><option value="free">Texte libre</option></select>
+    </label>
+  </div>
+  <label for="source">Texte en clair</label>
+  <textarea id="source" aria-label="Texte en clair"></textarea>
+  <p id="loadStatus" role="status" hidden></p>
+  <label for="ciphertext">Texte chiffré avec une substitution aléatoire</label>
+  <textarea id="ciphertext" class="output cipher" readonly aria-label="Texte chiffré"></textarea>
+  <div class="line search-controls">
+    <button id="searchStart">Lancer la recherche</button>
+    <button id="searchStop" disabled>Arrêter</button>
+    <span id="searchStatus" role="status" aria-live="polite">Prêt</span>
+  </div>
+  <h2>Recherche</h2>
+  <div class="live-info">
+    <p>Progression<strong id="progress">0 %</strong></p>
+    <p>Meilleur score<strong id="bestScore">-</strong></p>
+    <p>Itérations<strong id="iterationCount">0</strong></p>
+    <p>Améliorations<strong id="improvementCount">0</strong></p>
+    <p>Temps écoulé<strong id="elapsedTime">0.0 s</strong></p>
+    <p>Dernier échange<strong id="lastSwap">-</strong></p>
+    <p>N-grammes comptés<strong id="totalGrams">0</strong></p>
+    <p>Exactitude de la clé<strong id="accuracy">-</strong></p>
+  </div>
+  <label for="keyMap">Clés de substitution dans le même sens : clair vers chiffré</label>
+  <textarea id="keyMap" class="output key-map" readonly aria-label="Alphabet clair, clé utilisée et clé estimée dans le sens du clair vers le chiffré"></textarea>
+  <label for="decrypted">Meilleur déchiffrement estimé, aperçu des trois premières lignes</label>
+  <textarea id="decrypted" class="output preview" readonly aria-label="Aperçu en lecture seule du déchiffrement estimé"></textarea>
+</main>
+<script src="main.js"></script>
+</body>
+</html>
